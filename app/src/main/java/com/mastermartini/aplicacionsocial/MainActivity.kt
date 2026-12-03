@@ -1,8 +1,10 @@
 package com.mastermartini.aplicacionsocial
 
+import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -11,27 +13,35 @@ import androidx.compose.material.icons.filled.AddCircle
 import androidx.compose.material.icons.filled.AdminPanelSettings
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
-import androidx.compose.material3.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavType
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
+import com.mastermartini.aplicacionsocial.navigation.AppNavGraph
 import com.mastermartini.aplicacionsocial.navigation.Rutas
 import com.mastermartini.aplicacionsocial.ui.theme.AplicacionSocialTheme
-import com.mastermartini.aplicacionsocial.navigation.AppNavGraph
+import com.mastermartini.aplicacionsocial.util.IdiomaManager
 import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 class MainActivity : ComponentActivity() {
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(IdiomaManager.aplicar(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContent {
             val authViewModel: AuthViewModel = viewModel()
-            // Se corrigió el nombre del tema para que coincida con el import AplicacionSocialTheme
             AplicacionSocialTheme(darkTheme = authViewModel.isDarkMode) {
                 PlataformaMovilApp(authViewModel)
             }
@@ -39,20 +49,24 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class BottomBarItem(val route: String, val label: String, val icon: ImageVector)
+private data class BottomBarItem(
+    val route: String,
+    @StringRes val label: Int,
+    val icon: ImageVector
+)
 
-private val itemInicio = BottomBarItem(Rutas.DASHBOARD, "Inicio", Icons.Filled.Home)
-private val itemSubir = BottomBarItem(Rutas.UPLOAD, "Subir", Icons.Filled.AddCircle)
-private val itemContacto = BottomBarItem(Rutas.CONTACTO, "Contacto", Icons.Filled.Person)
-private val itemRevision = BottomBarItem(Rutas.ADMIN, "Revisión", Icons.Filled.AdminPanelSettings)
-private val itemPerfil = BottomBarItem(Rutas.PERFIL, "Perfil", Icons.Filled.Person)
+private val itemInicio = BottomBarItem(Rutas.DASHBOARD, R.string.nav_inicio, Icons.Filled.Home)
+private val itemSubir = BottomBarItem(Rutas.UPLOAD, R.string.nav_subir, Icons.Filled.AddCircle)
+private val itemContacto = BottomBarItem(Rutas.CONTACTO, R.string.nav_contacto, Icons.Filled.Person)
+private val itemRevision = BottomBarItem(Rutas.ADMIN, R.string.nav_revision, Icons.Filled.AdminPanelSettings)
+private val itemPerfil = BottomBarItem(Rutas.PERFIL, R.string.nav_perfil, Icons.Filled.Person)
 
-// El item de revisión solo aparece para el administrador
-private fun itemsPara(esAdmin: Boolean) = buildList {
+// El item de revisión solo aparece para administrador y moderador
+private fun itemsPara(puedeModerar: Boolean) = buildList {
     add(itemInicio)
     add(itemSubir)
     add(itemContacto)
-    if (esAdmin) add(itemRevision)
+    if (puedeModerar) add(itemRevision)
     add(itemPerfil)
 }
 
@@ -60,7 +74,7 @@ private fun itemsPara(esAdmin: Boolean) = buildList {
 private fun PlataformaMovilApp(authViewModel: AuthViewModel) {
     val navController = rememberNavController()
     val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
-    val items = itemsPara(authViewModel.esAdmin)
+    val items = itemsPara(authViewModel.puedeModerar)
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -95,18 +109,20 @@ private fun BottomBar(
 ) {
     NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
         items.forEach { item ->
+            val etiqueta = stringResource(item.label)
             NavigationBarItem(
-                icon = { Icon(item.icon, contentDescription = item.label) },
-                label = { Text(item.label) },
+                icon = { Icon(item.icon, contentDescription = etiqueta) },
+                label = { Text(etiqueta) },
                 selected = currentRoute == item.route,
                 onClick = { onNavigate(item.route) }
             )
         }
-        // BOTÓN DINÁMICO AL FINAL: Si está en video o receta muestra volver
+        // Botón dinámico: en video o receta muestra "Volver"
         if (currentRoute?.startsWith("video") == true || currentRoute?.startsWith("receta") == true) {
+            val volver = stringResource(R.string.nav_volver)
             NavigationBarItem(
-                icon = { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver") },
-                label = { Text("Volver") },
+                icon = { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = volver) },
+                label = { Text(volver) },
                 selected = false,
                 onClick = onBack
             )

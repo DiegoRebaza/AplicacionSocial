@@ -45,8 +45,14 @@ fun AppNavGraph(
         composable(Rutas.UPLOAD) { SubirVideoScreen(authViewModel) }
         composable(Rutas.CONTACTO) { ContactoScreen(navController, authViewModel) }
         composable(Rutas.PERFIL) { PerfilScreen(navController, authViewModel) }
+        composable(Rutas.RECUPERAR) { RecuperarScreen(navController) }
+        composable(Rutas.REGISTER_EMPRESA) { RegistroEmpresaScreen(
+                onRegistrar = { /* pendiente: conectar con el ViewModel */ },
+                onVolver = { navController.popBackStack() }
+            )
+        }
         composable(Rutas.ADMIN) {
-            if (authViewModel.esAdmin) AdminScreen(authViewModel)
+            if (authViewModel.puedeModerar) AdminScreen(authViewModel)
         }
         composable(Rutas.VIDEO, arguments = cursoIdArgument) { entry ->
             val cursoId = entry.cursoId()

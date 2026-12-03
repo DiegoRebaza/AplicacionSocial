@@ -25,7 +25,6 @@ suspend fun <T> llamar(bloque: suspend () -> Response<T>): Resultado<T> =
         Resultado.Error("Error inesperado: ${e.message}")
     }
 
-// El backend responde errores como {"error": "mensaje"}
 private fun leerError(respuesta: Response<*>): String =
     try {
         val json = respuesta.errorBody()?.string()
@@ -33,4 +32,9 @@ private fun leerError(respuesta: Response<*>): String =
             ?: "Error ${respuesta.code()}"
     } catch (e: Exception) {
         "Error ${respuesta.code()}"
+    }
+inline fun <T, R> Resultado<T>.mapear(transformar: (T) -> R): Resultado<R> =
+    when (this) {
+        is Resultado.Exito -> Resultado.Exito(transformar(datos))
+        is Resultado.Error -> this
     }

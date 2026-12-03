@@ -1,15 +1,29 @@
 package com.mastermartini.aplicacionsocial.ui.view
 
-import androidx.compose.foundation.layout.*
-import androidx.compose.material3.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import com.mastermartini.aplicacionsocial.R
 import com.mastermartini.aplicacionsocial.navigation.Rutas
 import com.mastermartini.aplicacionsocial.ui.components.AuthTextField
+import com.mastermartini.aplicacionsocial.ui.components.texto
 import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 @Composable
@@ -19,14 +33,19 @@ fun RegisterScreen(navController: NavController, viewModel: AuthViewModel) {
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text("Crear Cuenta", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary)
+        Text(
+            stringResource(R.string.registro_titulo),
+            style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.primary
+        )
 
         Spacer(modifier = Modifier.height(24.dp))
 
         AuthTextField(
             value = viewModel.nombre,
             onValueChange = viewModel::onNombreChange,
-            label = "Nombre Completo o Empresa"
+            label = stringResource(R.string.campo_nombre_completo),
+            error = viewModel.nombreError
         )
 
         Spacer(modifier = Modifier.height(8.dp))
@@ -34,7 +53,7 @@ fun RegisterScreen(navController: NavController, viewModel: AuthViewModel) {
         AuthTextField(
             value = viewModel.email,
             onValueChange = viewModel::onEmailChange,
-            label = "Correo Electrónico",
+            label = stringResource(R.string.campo_email),
             error = viewModel.emailError
         )
 
@@ -43,7 +62,7 @@ fun RegisterScreen(navController: NavController, viewModel: AuthViewModel) {
         AuthTextField(
             value = viewModel.password,
             onValueChange = viewModel::onPasswordChange,
-            label = "Contraseña (Min 6 caracteres)",
+            label = stringResource(R.string.campo_password_min),
             error = viewModel.passwordError,
             visualTransformation = PasswordVisualTransformation()
         )
@@ -52,21 +71,35 @@ fun RegisterScreen(navController: NavController, viewModel: AuthViewModel) {
 
         Button(
             onClick = {
-                if (viewModel.registrar()) {
+                viewModel.registrar {
                     navController.navigate(Rutas.LOGIN) { popUpTo(Rutas.REGISTER) { inclusive = true } }
                 }
             },
+            enabled = !viewModel.cargando,
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
-            Text("Registrarse")
+            if (viewModel.cargando) {
+                CircularProgressIndicator(modifier = Modifier.size(24.dp), strokeWidth = 2.dp)
+            } else {
+                Text(stringResource(R.string.registro_boton))
+            }
         }
 
-        Text(viewModel.mensajeGlobal, modifier = Modifier.padding(top = 10.dp), color = MaterialTheme.colorScheme.error)
+        viewModel.mensajeGlobal?.let {
+            Text(
+                it.texto(),
+                modifier = Modifier.padding(top = 10.dp),
+                color = MaterialTheme.colorScheme.error
+            )
+        }
 
         Spacer(modifier = Modifier.height(16.dp))
-
+        TextButton(onClick = { navController.navigate(Rutas.REGISTER_EMPRESA) }) {
+            Text(stringResource(R.string.registro_soy_empresa))
+        }
+        Spacer(modifier = Modifier.height(16.dp))
         TextButton(onClick = { navController.popBackStack() }) {
-            Text("Volver al Login", color = MaterialTheme.colorScheme.secondary)
+            Text(stringResource(R.string.volver_login), color = MaterialTheme.colorScheme.secondary)
         }
     }
 }

@@ -1,16 +1,40 @@
 package com.mastermartini.aplicacionsocial.ui.view
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mastermartini.aplicacionsocial.R
 import com.mastermartini.aplicacionsocial.model.Categoria
 import com.mastermartini.aplicacionsocial.ui.components.VideoPlayer
+import com.mastermartini.aplicacionsocial.ui.components.categoriaTexto
+import com.mastermartini.aplicacionsocial.ui.components.texto
+import com.mastermartini.aplicacionsocial.util.Mensaje
+import com.mastermartini.aplicacionsocial.util.Validadores
+import com.mastermartini.aplicacionsocial.util.extraerIdYouTube
 import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 @Composable
@@ -19,10 +43,20 @@ fun SubirVideoScreen(viewModel: AuthViewModel) {
     var descripcion by remember { mutableStateOf("") }
     var categoria by remember { mutableStateOf(Categoria.seleccionables.first()) }
     var urlYoutube by remember { mutableStateOf("") }
-    var mensaje by remember { mutableStateOf("") }
+    var mensaje by remember { mutableStateOf<Mensaje?>(null) }
+    // Los errores de título y descripción solo se muestran tras intentar publicar
+    var intentoPublicar by remember { mutableStateOf(false) }
 
-    // Extrae el ID solo si la URL ingresada tiene un formato válido de YouTube
-    val youtubeIdValido = remember(urlYoutube) { extraerIdYouTube(urlYoutube.trim()) }
+    val youtubeId = remember(urlYoutube) { extraerIdYouTube(urlYoutube.trim()) }
+
+    val errorTitulo = if (intentoPublicar) Validadores.tituloVideo(titulo) else null
+    val errorDescripcion = if (intentoPublicar) Validadores.descripcionVideo(descripcion) else null
+    // El enlace se valida mientras escribe, pero no marca error si está vacío
+    val errorEnlace = when {
+        urlYoutube.isNotBlank() -> Validadores.enlaceYouTube(urlYoutube)
+        intentoPublicar -> Validadores.enlaceYouTube(urlYoutube)
+        else -> null
+    }
 
     Column(
         modifier = Modifier
@@ -32,7 +66,7 @@ fun SubirVideoScreen(viewModel: AuthViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            "Subir Nuevo Video",
+            stringResource(R.string.subir_titulo),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.primary
         )
@@ -45,43 +79,39 @@ fun SubirVideoScreen(viewModel: AuthViewModel) {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        OutlinedTextField(
+        CampoVideo(
             value = titulo,
             onValueChange = { titulo = it },
-            label = { Text("Título del video") },
-            modifier = Modifier.fillMaxWidth()
+            label = stringResource(R.string.campo_titulo_video),
+            errorRes = errorTitulo
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        OutlinedTextField(
+        CampoVideo(
             value = descripcion,
             onValueChange = { descripcion = it },
-            label = { Text("Descripción") },
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.campo_descripcion),
+            errorRes = errorDescripcion,
             maxLines = 3
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        OutlinedTextField(
+        CampoVideo(
             value = urlYoutube,
             onValueChange = { urlYoutube = it },
-            label = { Text("Enlace de YouTube") },
-            placeholder = { Text("https://youtu.be... o ://youtube.com...") },
-            isError = urlYoutube.isNotBlank() && youtubeIdValido == null,
-            supportingText = if (urlYoutube.isNotBlank() && youtubeIdValido == null) {
-                { Text("Ingresa un enlace válido de YouTube", color = MaterialTheme.colorScheme.error) }
-            } else null,
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            label = stringResource(R.string.campo_youtube),
+            errorRes = errorEnlace,
+            placeholder = stringResource(R.string.youtube_placeholder),
+            singleLine = true
         )
 
-        // Preview en vivo cuando se pega un enlace válido de YouTube
-        youtubeIdValido?.let { id ->
+        // Vista previa en vivo cuando se pega un enlace válido
+        youtubeId?.let { id ->
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                "Vista previa",
+                stringResource(R.string.subir_vista_previa),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.align(Alignment.Start)
             )
@@ -93,45 +123,74 @@ fun SubirVideoScreen(viewModel: AuthViewModel) {
 
         Button(
             onClick = {
-                if (titulo.isNotBlank() && descripcion.isNotBlank() && youtubeIdValido != null) {
-                    viewModel.agregarNuevoCurso(titulo, descripcion, categoria, urlYoutube.trim())
-                    mensaje = if (viewModel.esAdmin) {
-                        "¡Video publicado con éxito!"
-                    } else {
-                        "¡Video enviado! Será visible cuando un administrador lo apruebe."
+                intentoPublicar = true
+                if (Validadores.videoValido(titulo, descripcion, urlYoutube)) {
+                    viewModel.agregarNuevoCurso(titulo, descripcion, categoria, urlYoutube.trim()) { exito, texto ->
+                        mensaje = texto
+                        if (exito) {
+                            titulo = ""
+                            descripcion = ""
+                            urlYoutube = ""
+                            intentoPublicar = false
+                        }
                     }
-                    titulo = ""
-                    descripcion = ""
-                    urlYoutube = ""
                 } else {
-                    mensaje = "Completa todos los campos con un enlace válido de YouTube."
+                    mensaje = Mensaje.Res(R.string.subir_error_campos)
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp)
         ) {
-            Text("Publicar Video")
+            Text(stringResource(R.string.subir_publicar))
         }
 
-        if (mensaje.isNotEmpty()) {
-            Text(mensaje, modifier = Modifier.padding(top = 16.dp), color = MaterialTheme.colorScheme.primary)
+        mensaje?.let {
+            Text(it.texto(), modifier = Modifier.padding(top = 16.dp), color = MaterialTheme.colorScheme.primary)
         }
 
         MisVideos(viewModel)
     }
 }
 
-// Lista los videos subidos por el usuario con su estado de revisión
+@Composable
+private fun CampoVideo(
+    value: String,
+    onValueChange: (String) -> Unit,
+    label: String,
+    errorRes: Int?,
+    placeholder: String? = null,
+    singleLine: Boolean = false,
+    maxLines: Int = Int.MAX_VALUE
+) {
+    OutlinedTextField(
+        value = value,
+        onValueChange = onValueChange,
+        label = { Text(label) },
+        placeholder = placeholder?.let { { Text(it) } },
+        isError = errorRes != null,
+        supportingText = errorRes?.let {
+            { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+        },
+        singleLine = singleLine,
+        maxLines = if (singleLine) 1 else maxLines,
+        modifier = Modifier.fillMaxWidth()
+    )
+}
+
 @Composable
 private fun ColumnScope.MisVideos(viewModel: AuthViewModel) {
     val misVideos = viewModel.misVideos
     if (misVideos.isEmpty()) return
 
     Spacer(modifier = Modifier.height(24.dp))
-    Text("Mis videos", style = MaterialTheme.typography.titleMedium, modifier = Modifier.align(Alignment.Start))
+    Text(
+        stringResource(R.string.subir_mis_videos),
+        style = MaterialTheme.typography.titleMedium,
+        modifier = Modifier.align(Alignment.Start)
+    )
     Spacer(modifier = Modifier.height(8.dp))
     misVideos.forEach { curso ->
         Text(
-            text = "• ${curso.titulo} — ${curso.estado.etiqueta}",
+            text = "• ${curso.titulo} — ${curso.estado.texto()}",
             color = Color.Gray,
             modifier = Modifier.align(Alignment.Start).padding(vertical = 2.dp)
         )
@@ -147,12 +206,12 @@ private fun SelectorCategoria(
 
     Box(modifier = Modifier.fillMaxWidth()) {
         OutlinedButton(onClick = { expandido = true }, modifier = Modifier.fillMaxWidth()) {
-            Text("Categoría: $seleccionada")
+            Text(stringResource(R.string.subir_categoria, seleccionada.categoriaTexto()))
         }
         DropdownMenu(expanded = expandido, onDismissRequest = { expandido = false }) {
             Categoria.seleccionables.forEach { categoria ->
                 DropdownMenuItem(
-                    text = { Text(categoria) },
+                    text = { Text(categoria.categoriaTexto()) },
                     onClick = {
                         onSeleccionar(categoria)
                         expandido = false

@@ -16,7 +16,8 @@ interface UsuariosApi {
 
     @POST("api/usuarios/login")
     suspend fun login(@Body body: LoginRequest): Response<UsuarioResponse>
-
+    @POST("api/usuarios/register-empresa")
+    suspend fun registrarEmpresa(@Body body: RegistroEmpresaRequest): Response<UsuarioResponse>
     @POST("api/usuarios/recuperar")
     suspend fun recuperar(@Body body: RecuperarRequest): Response<Map<String, String>>
 

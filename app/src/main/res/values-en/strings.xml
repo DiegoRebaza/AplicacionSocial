@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Language -->
+    <string name="idioma_titulo">Language</string>
+    <string name="idioma_es">Español</string>
+    <string name="idioma_en">English</string>
+
+    <!-- Validation -->
+    <string name="err_email">Invalid format</string>
+    <string name="err_password">At least 6 characters</string>
+    <string name="err_nombre">Name is required</string>
+    <string name="err_codigo">The code has 6 digits</string>
+
+    <!-- Fields -->
+    <string name="campo_email">Email</string>
+    <string name="campo_nombre">Name</string>
+    <string name="campo_codigo">6-digit code</string>
+    <string name="campo_password_nueva">New password</string>
+    <string name="campo_password_opcional">New password (optional)</string>
+
+    <!-- Password recovery -->
+    <string name="login_olvide">Forgot your password?</string>
+    <string name="recuperar_titulo">Recover password</string>
+    <string name="recuperar_paso_email">Enter your email and we will generate a code.</string>
+    <string name="recuperar_enviar">Send code</string>
+    <string name="recuperar_codigo_demo">Demo code: %1$s</string>
+    <string name="recuperar_confirmar">Change password</string>
+    <string name="recuperar_exito">Password updated. You can now sign in.</string>
+    <string name="volver_login">Back to Login</string>
+
+    <!-- Profile -->
+    <string name="perfil_titulo">My Profile</string>
+    <string name="perfil_sin_foto">No photo</string>
+    <string name="perfil_elegir_foto">Choose photo from gallery</string>
+    <string name="perfil_foto_error">Could not save the photo</string>
+    <string name="perfil_editar">Edit profile</string>
+    <string name="perfil_guardar">Save changes</string>
+    <string name="perfil_actualizado">Profile updated</string>
+    <string name="historial_titulo">Watched videos history</string>
+    <string name="historial_vacio">You haven\'t watched any video yet.</string>
+    <string name="cerrar_sesion_de">Sign out of %1$s</string>
+
+    <!-- Navigation -->
+    <string name="nav_inicio">Home</string>
+    <string name="nav_subir">Upload</string>
+    <string name="nav_contacto">Contact</string>
+    <string name="nav_revision">Review</string>
+    <string name="nav_perfil">Profile</string>
+    <string name="nav_volver">Back</string>
+
+    <!-- Login -->
+    <string name="login_bienvenida">Welcome to</string>
+    <string name="campo_password">Password</string>
+    <string name="login_mostrar_password">Show password</string>
+    <string name="login_recordarme">Remember me</string>
+    <string name="login_ingresar">Sign in</string>
+    <string name="login_registrate">Don\'t have an account? Sign up here</string>
+    <string name="desc_logo">Master Martini logo</string>
+    <string name="desc_footer">Qualità Italiana footer</string>
+
+    <!-- Register -->
+    <string name="registro_titulo">Create Account</string>
+    <string name="campo_nombre_completo">Full name or company</string>
+    <string name="campo_password_min">Password (min. 6 characters)</string>
+    <string name="registro_boton">Sign up</string>
+    <string name="msg_registro_ok">Registration successful. Please sign in.</string>
+
+    <!-- Dashboard -->
+    <string name="dash_titulo">Courses and Recipes</string>
+    <string name="dash_cambiar_tema">Toggle theme</string>
+    <string name="dash_duracion">Duration: %1$s</string>
+    <string name="dash_ver_video">Watch Video</string>
+    <string name="dash_ver_receta">View Recipe</string>
+    <string name="historial_leyo_receta">Read recipe: %1$s</string>
+
+    <!-- Video -->
+    <string name="video_no_disponible">Video unavailable</string>
+    <string name="video_error_embed">Could not play here (%1$s)</string>
+    <string name="video_abrir_youtube">Open in YouTube</string>
+
+    <!-- Upload video -->
+    <string name="subir_titulo">Upload New Video</string>
+    <string name="subir_categoria">Category: %1$s</string>
+    <string name="campo_titulo_video">Video title</string>
+    <string name="campo_descripcion">Description</string>
+    <string name="campo_youtube">YouTube link</string>
+    <string name="youtube_placeholder">https://youtu.be/… or https://youtube.com/watch?v=…</string>
+    <string name="youtube_error">Enter a valid YouTube link</string>
+    <string name="subir_vista_previa">Preview</string>
+    <string name="subir_publicar">Publish Video</string>
+    <string name="subir_mis_videos">My videos</string>
+    <string name="subir_error_campos">Fill in all fields with a valid YouTube link.</string>
+    <string name="msg_publicado">Video published successfully!</string>
+    <string name="msg_enviado_revision">Video sent! It will be visible once a moderator approves it.</string>
+    <string name="cursos_sin_conexion">Offline: showing the last saved courses.</string>
+    <string name="err_titulo_video">Title is required</string>
+    <string name="err_descripcion_video">Description is required</string>
+
+    <!-- Review (moderation) -->
+    <string name="admin_titulo">Video Review</string>
+    <string name="admin_vacio">There are no videos pending review.</string>
+    <string name="admin_subido_por">Uploaded by: %1$s</string>
+    <string name="admin_ver_video">Watch video</string>
+    <string name="admin_ocultar_video">Hide video</string>
+    <string name="admin_aprobar">Approve</string>
+    <string name="admin_rechazar">Reject</string>
+
+    <!-- Categories and states -->
+    <string name="cat_general">General</string>
+    <string name="cat_panaderia">Bakery and Pastry</string>
+    <string name="cat_heladeria">Ice Cream Shop</string>
+    <string name="cat_food_service">Food Service</string>
+    <string name="cat_retail">Retail</string>
+    <string name="estado_pendiente">Under review</string>
+    <string name="estado_aprobado">Approved</string>
+    <string name="estado_rechazado">Rejected</string>
+
+    <!-- Contact -->
+    <string name="contacto_titulo">Contact us</string>
+    <string name="contacto_subtitulo">Write or call us, we are here to help.</string>
+    <string name="contacto_whatsapp">Message on WhatsApp</string>
+    <string name="contacto_llamar">Call: %1$s</string>
+    <string name="contacto_formulario_titulo">Or leave us a message</string>
+    <string name="contacto_campo_mensaje">Your message</string>
+    <string name="contacto_enviar">Send message</string>
+    <string name="contacto_error_campos">Please fill in your name and message.</string>
+    <string name="contacto_revisa_correo">Check your email app to send the message.</string>
+    <string name="contacto_sin_app">No app found for this action</string>
+    <string name="contacto_asunto">Inquiry from the app</string>
+
+    <!-- Company-->
+
+    <string name="registro_soy_empresa">I am a company</string>
+    <string name="empresa_registro_titulo">Company sign up</string>
+    <string name="empresa_seccion_datos">Company details</string>
+    <string name="empresa_seccion_ubicacion">Location and contact</string>
+    <string name="empresa_seccion_rubro">Business type</string>
+    <string name="empresa_seccion_cuenta">Contact person and account</string>
+    <string name="empresa_rut">Company RUT (tax ID)</string>
+    <string name="empresa_razon_social">Legal name</string>
+    <string name="empresa_nombre_fantasia">Trade name (optional)</string>
+    <string name="empresa_giro">Business activity</string>
+    <string name="empresa_direccion">Address</string>
+    <string name="empresa_comuna">District (comuna)</string>
+    <string name="empresa_ciudad">City</string>
+    <string name="empresa_region">Region</string>
+    <string name="empresa_telefono">Phone</string>
+    <string name="empresa_volver">Back</string>
+    <string name="negocio_panaderia">Bakery and Pastry</string>
+    <string name="negocio_gelateria">Gelato</string>
+    <string name="negocio_food_service">Food Service</string>
+    <string name="negocio_retail">Retail</string>
+    <string name="err_obligatorio">Required field</string>
+    <string name="err_rut">Invalid RUT</string>
+    <string name="err_telefono">Invalid phone number</string>
+
+</resources>
