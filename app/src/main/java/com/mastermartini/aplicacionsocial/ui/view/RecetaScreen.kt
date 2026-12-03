@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState

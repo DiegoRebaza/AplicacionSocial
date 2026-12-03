@@ -17,17 +17,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavHostController
 import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.mastermartini.aplicacionsocial.navigation.Rutas
 import com.mastermartini.aplicacionsocial.ui.theme.AplicacionSocialTheme
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
-import com.mastermartini.aplicacionsocial.view.*
+import com.mastermartini.aplicacionsocial.navigation.AppNavGraph
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -68,7 +65,10 @@ private fun PlataformaMovilApp(authViewModel: AuthViewModel) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
-            if (items.any { it.route == currentRoute } || currentRoute?.startsWith("video") == true || currentRoute?.startsWith("receta") == true) {
+            if (items.any { it.route == currentRoute } ||
+                currentRoute?.startsWith("video") == true ||
+                currentRoute?.startsWith("receta") == true
+            ) {
                 BottomBar(
                     items = items,
                     currentRoute = currentRoute,
@@ -78,7 +78,7 @@ private fun PlataformaMovilApp(authViewModel: AuthViewModel) {
             }
         }
     ) { paddingValues ->
-        AppNavHost(
+        AppNavGraph(
             navController = navController,
             authViewModel = authViewModel,
             modifier = Modifier.padding(paddingValues)
@@ -110,44 +110,6 @@ private fun BottomBar(
                 selected = false,
                 onClick = onBack
             )
-        }
-    }
-}
-
-private val cursoIdArgument = listOf(
-    navArgument(Rutas.ARG_CURSO_ID) { type = NavType.IntType }
-)
-
-private fun NavBackStackEntry.cursoId(): Int =
-    arguments?.getInt(Rutas.ARG_CURSO_ID) ?: 0
-
-@Composable
-private fun AppNavHost(
-    navController: NavHostController,
-    authViewModel: AuthViewModel,
-    modifier: Modifier = Modifier
-) {
-    NavHost(
-        navController = navController,
-        startDestination = Rutas.LOGIN,
-        modifier = modifier
-    ) {
-        composable(Rutas.LOGIN) { LoginScreen(navController, authViewModel) }
-        composable(Rutas.REGISTER) { RegisterScreen(navController, authViewModel) }
-        composable(Rutas.DASHBOARD) { DashboardScreen(navController, authViewModel) }
-        composable(Rutas.UPLOAD) { SubirVideoScreen(authViewModel) }
-        composable(Rutas.CONTACTO) { ContactoScreen(navController, authViewModel) }
-        composable(Rutas.PERFIL) { PerfilScreen(navController, authViewModel) }
-        composable(Rutas.ADMIN) {
-            // Defensa extra: si no es admin no se muestra la pantalla de revisión
-            if (authViewModel.esAdmin) AdminScreen(authViewModel)
-        }
-        composable(Rutas.VIDEO, arguments = cursoIdArgument) { entry ->
-            val cursoId = entry.cursoId()
-            VideoScreen(navController, cursoId, authViewModel.cursoPorId(cursoId)?.videoUri)
-        }
-        composable(Rutas.RECETA, arguments = cursoIdArgument) { entry ->
-            RecetaScreen(navController, entry.cursoId())
         }
     }
 }

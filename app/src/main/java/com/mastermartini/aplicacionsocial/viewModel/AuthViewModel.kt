@@ -1,4 +1,4 @@
-package ccom.mastermartini.aplicacionsocial.viewModel
+package com.mastermartini.aplicacionsocial.viewModel
 
 import android.app.Application
 import android.graphics.Bitmap

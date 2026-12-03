@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.components
 
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -8,6 +8,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.VisualTransformation
+import com.mastermartini.aplicacionsocial.ui.view.ReproductorYouTube
 
 // Campo de texto con mensaje de error, se ahorra codigo en login y registro
 @Composable

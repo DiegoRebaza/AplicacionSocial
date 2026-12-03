@@ -8,6 +8,7 @@ object Rutas {
     const val PERFIL = "perfil"
     const val ADMIN = "admin"
     const val CONTACTO = "contacto"
+    const val SPLASH = "splash"
 
     const val ARG_CURSO_ID = "cursoId"
     const val VIDEO = "video/{$ARG_CURSO_ID}"

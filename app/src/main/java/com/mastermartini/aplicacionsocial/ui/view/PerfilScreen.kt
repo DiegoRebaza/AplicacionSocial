@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 import android.Manifest
 import android.graphics.Bitmap
@@ -21,7 +21,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.mastermartini.aplicacionsocial.navigation.Rutas
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 @Composable
 fun PerfilScreen(navController: NavController, viewModel: AuthViewModel) {

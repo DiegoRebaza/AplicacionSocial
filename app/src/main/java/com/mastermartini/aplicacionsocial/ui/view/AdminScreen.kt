@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 
 import androidx.compose.foundation.layout.*
@@ -14,7 +14,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mastermartini.aplicacionsocial.model.Curso
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
+import com.mastermartini.aplicacionsocial.ui.components.VideoPlayer
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 // Pantalla del administrador: aprobar o rechazar los videos pendientes
 @Composable

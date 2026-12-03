@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.mastermartini.aplicacionsocial.model.Curso
 import com.mastermartini.aplicacionsocial.navigation.Rutas
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 @Composable
 fun DashboardScreen(navController: NavController, viewModel: AuthViewModel) {

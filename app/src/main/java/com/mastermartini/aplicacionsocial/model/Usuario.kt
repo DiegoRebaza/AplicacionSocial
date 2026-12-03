@@ -1,10 +1,10 @@
 package com.mastermartini.aplicacionsocial.model
 
-enum class Rol { USUARIO, ADMIN }
+enum class Rol { USUARIO, ADMIN, MODERADOR, EMPRESA }
 
 data class Usuario(
+    val id: Long,
     val nombre: String,
     val email: String,
-    val password: String,
     val rol: Rol = Rol.USUARIO
 )

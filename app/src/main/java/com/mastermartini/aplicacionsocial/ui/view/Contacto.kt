@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 import android.content.ActivityNotFoundException
 import android.content.Context
@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.mastermartini.aplicacionsocial.ui.theme.GoldMartini
 import com.mastermartini.aplicacionsocial.ui.theme.TextPrimary
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 // Datos FICTICIOS para el MVP
 private const val TELEFONO = "+56912345678"

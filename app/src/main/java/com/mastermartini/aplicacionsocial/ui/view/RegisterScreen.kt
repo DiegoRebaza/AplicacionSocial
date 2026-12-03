@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -9,7 +9,8 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.mastermartini.aplicacionsocial.navigation.Rutas
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
+import com.mastermartini.aplicacionsocial.ui.components.AuthTextField
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 @Composable
 fun RegisterScreen(navController: NavController, viewModel: AuthViewModel) {

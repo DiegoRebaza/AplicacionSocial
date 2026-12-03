@@ -1,4 +1,4 @@
-package com.mastermartini.aplicacionsocial.view
+package com.mastermartini.aplicacionsocial.ui.view
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -10,7 +10,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mastermartini.aplicacionsocial.model.Categoria
-import ccom.mastermartini.aplicacionsocial.viewModel.AuthViewModel
+import com.mastermartini.aplicacionsocial.ui.components.VideoPlayer
+import com.mastermartini.aplicacionsocial.viewModel.AuthViewModel
 
 @Composable
 fun SubirVideoScreen(viewModel: AuthViewModel) {
